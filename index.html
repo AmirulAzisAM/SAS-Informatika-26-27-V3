@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Penilaian Akhir">
+  <meta name="theme-color" content="#0f172a">
+  <title>Penilaian Akhir Semester 2026 - SMPN 14 Banjarbaru</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    html, body { height: 100%; width: 100%; margin: 0; padding: 0; }
+    body { position: fixed; overflow: hidden; -webkit-user-select: none; user-select: none; box-sizing: border-box; }
+    #app { position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .fade-in { animation: fadeIn 0.5s ease-out; }
+    .slide-up { animation: slideUp 0.4s ease-out; }
+    .pulse-warning { animation: pulseWarning 0.6s infinite; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseWarning { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+    .cheat-detected { background-color: #fee2e2 !important; border: 2px solid #dc2626 !important; }
+    .transition-smooth { transition: all 0.3s ease; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    
+    /* Mobile Optimization */
+    @media (max-width: 768px) {
+      input, select, textarea, button {
+        font-size: 16px !important;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        border-radius: 12px;
+        padding: 12px 16px;
+      }
+      button {
+        min-height: 44px;
+        padding: 12px 16px;
+      }
+      .soal-option {
+        min-height: 52px;
+      }
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      font-size: 16px;
+    }
+    
+    @supports (padding: max(0px)) {
+      body { padding-top: max(0px, env(safe-area-inset-top)); }
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
+  <div id="app" class="h-full w-full overflow-auto">
+   <!-- PAGE: LOGIN SISWA -->
+   <div id="page-login-siswa" class="min-h-full flex items-center justify-center p-4 fade-in">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 sm:p-8">
+     <div class="text-center mb-6">
+      <img id="logo-sekolah" src="https://i.ibb.co.com/Fb4z5Krm/LOGO-TRANSPARANT.png" alt="Logo Sekolah" class="w-16 h-16 mx-auto mb-4 drop-shadow-lg" onerror="this.style.display='none'">
+      <h1 id="school-name" class="text-lg sm:text-xl font-800 text-blue-900 leading-tight">SMPN 14 Banjarbaru</h1>
+      <p id="exam-title" class="text-sm sm:text-lg font-700 text-slate-700 mt-2">Sumatif Akhir Semester - Informatika</p>
+     </div>
+     <form id="form-login-siswa" class="space-y-4">
+      <div>
+       <label for="inp-nama" class="block text-sm font-600 text-slate-700 mb-2">Nama Lengkap</label>
+       <input id="inp-nama" type="text" required class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-smooth" placeholder="Masukkan nama lengkap">
+      </div>
+      <div>
+       <label for="inp-nomor-siswa" class="block text-sm font-600 text-slate-700 mb-2">Nomor Siswa</label>
+       <input id="inp-nomor-siswa" type="number" required class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-smooth" placeholder="Contoh: 12345">
+      </div>
+      <div>
+       <label for="inp-kelas" class="block text-sm font-600 text-slate-700 mb-2">Kelas</label>
+       <select id="inp-kelas" required class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-smooth">
+        <option value="">Pilih Kelas</option>
+        <option value="8A">8A</option>
+        <option value="8B">8B</option>
+        <option value="8C">8C</option>
+       </select>
+      </div>
+      <div>
+       <label for="inp-mapel" class="block text-sm font-600 text-slate-700 mb-2">Mata Pelajaran</label>
+       <select id="inp-mapel" required class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-smooth">
+        <option value="">Pilih Mata Pelajaran</option>
+        <option value="Informatika">Informatika</option>
+       </select>
+      </div>
+      <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-700 py-3 rounded-lg transition-smooth flex items-center justify-center gap-2 mt-6">
+       <span>Masuk Ujian</span> <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+      </button>
+     </form>
+     <div class="mt-6 pt-6 border-t border-slate-200">
+      <button id="btn-admin-login" class="w-full text-sm text-slate-500 hover:text-blue-900 transition-smooth font-500 py-2 rounded-lg hover:bg-slate-50"> Admin? Masuk Panel </button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PAGE: INSTRUKSI UJIAN (PRE-EXAM) -->
+   <div id="page-pre-exam" class="min-h-full flex items-center justify-center p-4 fade-in hidden">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl p-6 sm:p-8">
+     <div class="flex items-start gap-4 mb-6">
+      <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+       <i data-lucide="alert-circle" style="width:24px;height:24px;color:#dc2626;"></i>
+      </div>
+      <div>
+       <h2 class="text-xl sm:text-2xl font-800 text-slate-800">Perhatian Penting!</h2>
+       <p class="text-slate-500 mt-1 text-sm">Baca instruksi dengan seksama sebelum memulai ujian</p>
+      </div>
+     </div>
+     <div class="space-y-4 mb-8 bg-slate-50 p-4 sm:p-6 rounded-lg">
+      <div class="flex gap-3">
+       <div class="w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center flex-shrink-0 text-sm font-700">1</div>
+       <p class="text-slate-700 text-sm"><strong>Dilarang membuka tab baru atau beralih aplikasi.</strong> Sistem akan mendeteksi dan ujian akan langsung diakhiri.</p>
+      </div>
+      <div class="flex gap-3">
+       <div class="w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center flex-shrink-0 text-sm font-700">2</div>
+       <p class="text-slate-700 text-sm"><strong>Dilarang meminimalkan browser.</strong> Jika Anda keluar, Anda harus login ulang dan sesi akan diputus.</p>
+      </div>
+      <div class="flex gap-3">
+       <div class="w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center flex-shrink-0 text-sm font-700">3</div>
+       <p class="text-slate-700 text-sm"><strong>Timer berjalan 90 menit.</strong> Jawaban Anda tersimpan otomatis setiap kali Anda memilih opsi.</p>
+      </div>
+      <div class="flex gap-3">
+       <div class="w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center flex-shrink-0 text-sm font-700">4</div>
+       <p class="text-slate-700 text-sm"><strong>Anda bisa menavigasi soal</strong> dengan panel navigasi di sebelah kiri dan tombol Sebelumnya/Selanjutnya.</p>
+      </div>
+      <div class="flex gap-3">
+       <div class="w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center flex-shrink-0 text-sm font-700">5</div>
+       <p class="text-slate-700 text-sm"><strong>Jika waktu habis</strong> atau ujian diakhiri, jawaban Anda akan tersimpan otomatis sebagai nilai akhir.</p>
+      </div>
+     </div>
+     <div class="bg-blue-50 border-2 border-blue-200 rounded-lg p-4 mb-6">
+      <p class="text-xs sm:text-sm text-blue-900 font-600 mb-4"><i data-lucide="info" style="width:16px;height:16px;display:inline;margin-right:8px;"></i> Dengan mengklik "Mulai Ujian", Anda menyatakan telah memahami dan bersedia mematuhi semua peraturan di atas.</p>
+      <div>
+       <label for="inp-honor-pledge" class="block text-xs sm:text-sm font-600 text-blue-900 mb-3">Bukti Kejujuran Pengerjaan Soal:</label>
+       <input id="inp-honor-pledge" type="text" placeholder="Ketik: Saya mengerjakan dengan jujur" class="w-full px-4 py-3 border-2 border-blue-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-smooth text-sm">
+       <p class="text-xs text-blue-700 mt-2">Ketikkan pernyataan di atas sebagai bukti komitmen Anda terhadap kejujuran.</p>
+      </div>
+     </div>
+     <div class="flex gap-4 flex-col sm:flex-row">
+      <button type="button" id="btn-cancel-pre-exam" class="flex-1 px-6 py-3 border-2 border-slate-200 text-slate-600 rounded-lg hover:bg-slate-50 transition-smooth font-600"> Kembali </button>
+      <button type="button" id="btn-start-exam" class="flex-1 px-6 py-3 bg-blue-900 text-white rounded-lg hover:bg-blue-800 transition-smooth font-600 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"> <span>Mulai Ujian</span> <i data-lucide="play" style="width:18px;height:18px;"></i> </button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PAGE: UJIAN SOAL -->
+   <div id="page-exam" class="min-h-full p-3 sm:p-4 flex flex-col lg:flex-row gap-3 sm:gap-4 hidden">
+    <div class="hidden lg:block w-40 xl:w-48 flex-shrink-0">
+     <div class="bg-white rounded-xl shadow-lg p-4 sticky top-4 max-h-[calc(100vh-32px)] overflow-y-auto">
+      <h3 class="text-xs sm:text-sm font-700 text-slate-700 mb-3">Navigasi Soal</h3>
+      <div id="nav-soal" class="grid gap-5" style="grid-template-columns: repeat(5, 1fr);"></div>
+     </div>
+    </div>
+    <div class="flex-1 flex flex-col">
+     <div class="bg-white rounded-xl shadow-lg p-4 mb-3 sm:mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+       <div class="flex-1">
+        <p class="text-xs sm:text-sm text-slate-500 font-500">Soal <span id="current-soal">1</span> dari <span id="total-soal">0</span></p>
+        <div class="w-full h-2 bg-slate-200 rounded-full mt-2">
+         <div id="progress-bar" class="h-2 bg-blue-900 rounded-full transition-all" style="width:0%"></div>
+        </div>
+       </div>
+       <div id="timer-display" class="flex items-center gap-2 bg-red-50 text-red-700 px-3 py-2 rounded-lg font-700 text-sm sm:text-base flex-shrink-0">
+        <i data-lucide="clock" style="width:18px;height:18px;"></i> <span id="timer-text">90:00</span>
+       </div>
+      </div>
+     </div>
+     <div id="anti-cheat-warning" class="bg-red-50 border-2 border-red-300 rounded-lg p-3 sm:p-4 mb-3 sm:mb-4 hidden pulse-warning flex items-start gap-3">
+      <i data-lucide="alert-triangle" style="width:20px;height:20px;color:#dc2626;flex-shrink:0;"></i>
+      <div>
+       <p class="text-red-900 font-700 text-xs sm:text-sm">⚠️ PERINGATAN: Fokus browser terputus!</p>
+       <p class="text-red-700 text-xs mt-1">Klik di sini untuk melanjutkan ujian atau Anda akan dikeluarkan dalam 10 detik.</p>
+      </div>
+     </div>
+     <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6 flex-1 overflow-y-auto">
+      <div id="soal-area" class="slide-up">
+       <div id="soal-stimulus" class="mb-6 text-slate-700 leading-relaxed text-sm"></div>
+       <h3 id="soal-pertanyaan" class="text-base sm:text-lg font-700 text-slate-800 mb-5"></h3>
+       <div id="soal-opsi" class="space-y-2 sm:space-y-3"></div>
+      </div>
+      <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2 sm:gap-4 mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-slate-200">
+       <button id="btn-prev-soal" class="px-4 py-2 border-2 border-slate-200 text-slate-600 rounded-lg hover:bg-slate-50 transition-smooth font-600 text-sm disabled:opacity-40" disabled> ← Sebelumnya </button>
+       <div class="text-xs sm:text-sm text-slate-500 text-center" id="soal-info"></div>
+       <button id="btn-next-soal" class="px-4 py-2 bg-blue-900 text-white rounded-lg hover:bg-blue-800 transition-smooth font-600 text-sm"> Selanjutnya → </button>
+      </div>
+      <!-- Tombol Akhiri Ujian Mobile -->
+      <div class="lg:hidden mt-4 pt-4 border-t border-slate-200">
+        <button id="btn-akhiri-ujian-mobile" class="w-full px-4 py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-smooth font-600 text-sm"> Akhiri Ujian Sekarang </button>
+      </div>
+     </div>
+    </div>
+    <div class="hidden lg:block w-40 xl:w-48 flex-shrink-0">
+     <div class="bg-white rounded-xl shadow-lg p-4 sticky top-4">
+      <h3 class="text-xs sm:text-sm font-700 text-slate-700 mb-3">Info Ujian</h3>
+      <div class="text-xs space-y-2 text-slate-600">
+       <p><strong>Nama:</strong> <span id="info-nama" class="line-clamp-2">-</span></p>
+       <p><strong>Nomor:</strong> <span id="info-nomor">-</span></p>
+       <p><strong>Kelas:</strong> <span id="info-kelas">-</span></p>
+       <p><strong>Mapel:</strong> <span id="info-mapel">-</span></p>
+      </div>
+      <button id="btn-akhiri-ujian" class="w-full mt-4 px-3 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-smooth font-600 text-xs"> Akhiri Ujian </button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PAGE: HASIL UJIAN -->
+   <div id="page-hasil" class="min-h-full flex items-center justify-center p-4 fade-in hidden">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 sm:p-8 text-center">
+     <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+      <i data-lucide="check-circle" style="width:40px;height:40px;color:#16a34a;"></i>
+     </div>
+     <h2 class="text-2xl sm:text-3xl font-800 text-slate-800">Ujian Selesai!</h2>
+     <p class="text-slate-500 mt-2 mb-6 text-sm">Terima kasih telah mengerjakan ujian dengan sebaik-baiknya.</p>
+     <div class="bg-slate-50 rounded-lg p-4 space-y-2 text-left mb-6 text-xs sm:text-sm">
+      <p><strong class="text-slate-700">Nama:</strong> <span id="hasil-nama" class="text-slate-600 block line-clamp-1">-</span></p>
+      <p><strong class="text-slate-700">Nomor Siswa:</strong> <span id="hasil-nomor" class="text-slate-600">-</span></p>
+      <p><strong class="text-slate-700">Kelas:</strong> <span id="hasil-kelas" class="text-slate-600">-</span></p>
+      <p><strong class="text-slate-700">Mata Pelajaran:</strong> <span id="hasil-mapel" class="text-slate-600">-</span></p>
+     </div>
+     <div id="hasil-status" class="text-xs sm:text-sm text-blue-600 mb-6 font-600">⏳ Menyimpan hasil ke Firebase...</div>
+     <div class="space-y-3 mb-6">
+      <a id="btn-open-form" href="https://forms.gle/wyYA4r3uVUg9ra7DA" target="_blank" rel="noopener noreferrer" class="block w-full px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-smooth font-600 text-sm text-center flex items-center justify-center gap-2">
+       <i data-lucide="external-link" style="width:18px;height:18px;"></i> Isi Survei Pembelajaran (Buka Tab Baru)
+      </a>
+      <button id="btn-logout" class="w-full px-6 py-3 bg-blue-900 text-white rounded-lg hover:bg-blue-800 transition-smooth font-600 text-sm"> Keluar &amp; Kembali ke Login </button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PAGE: LOGIN ADMIN -->
+   <div id="page-login-admin" class="min-h-full flex items-center justify-center p-4 fade-in hidden">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 sm:p-8">
+     <div class="text-center mb-6">
+      <div class="w-12 h-12 bg-blue-900 rounded-xl flex items-center justify-center mx-auto mb-3">
+       <i data-lucide="shield" style="width:24px;height:24px;color:white;"></i>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-800 text-blue-900">Panel Admin</h1>
+      <p class="text-slate-500 mt-1 text-sm">Masuk dengan password admin</p>
+     </div>
+     <form id="form-login-admin" class="space-y-4">
+      <div>
+       <label for="inp-admin-password" class="block text-sm font-600 text-slate-700 mb-2">Password Admin</label>
+       <div class="relative">
+        <input id="inp-admin-password" type="password" required class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-smooth pr-12" placeholder="Masukkan password">
+        <button type="button" id="btn-toggle-password" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600">
+         <i data-lucide="eye" style="width:18px;height:18px;"></i>
+        </button>
+       </div>
+      </div>
+      <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-700 py-3 rounded-lg transition-smooth mt-6 text-sm sm:text-base"> Masuk Panel Admin </button>
+     </form>
+     <button id="btn-kembali-login" class="w-full mt-4 text-sm text-slate-500 hover:text-blue-900 transition-smooth font-500 py-2"> ← Kembali ke Login Siswa </button>
+    </div>
+   </div>
+
+   <!-- PAGE: ADMIN DASHBOARD -->
+   <div id="page-admin-dashboard" class="min-h-full p-4 sm:p-6 hidden">
+    <div class="max-w-7xl mx-auto">
+     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-0 mb-6 sm:mb-8">
+      <div>
+       <h1 class="text-2xl sm:text-3xl font-800 text-white">📊 Panel Admin (Terhubung Firebase)</h1>
+       <p class="text-blue-100 mt-1 text-sm">Kelola soal dan analisis hasil ujian siswa secara real-time</p>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-refresh-admin" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition-smooth font-600 text-sm"> 🔄 Refresh Data </button>
+        <button id="btn-logout-admin" class="px-6 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-smooth font-600 text-sm"> Logout Admin </button>
+      </div>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
+      <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+       <div class="flex items-center justify-between gap-4">
+        <div>
+         <p class="text-slate-500 text-xs sm:text-sm font-500">Total Soal</p>
+         <p class="text-2xl sm:text-3xl font-800 text-blue-900 mt-1" id="admin-total-soal">0</p>
+        </div>
+        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+         <i data-lucide="book" style="width:24px;height:24px;color:#1e3a5f;"></i>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+       <div class="flex items-center justify-between gap-4">
+        <div>
+         <p class="text-slate-500 text-xs sm:text-sm font-500">Siswa Selesai</p>
+         <p class="text-2xl sm:text-3xl font-800 text-green-600 mt-1" id="admin-siswa-selesai">0</p>
+        </div>
+        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+         <i data-lucide="users" style="width:24px;height:24px;color:#16a34a;"></i>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+       <div class="flex items-center justify-between gap-4">
+        <div>
+         <p class="text-slate-500 text-xs sm:text-sm font-500">Rata-rata Skor</p>
+         <p class="text-2xl sm:text-3xl font-800 text-orange-600 mt-1" id="admin-rata-skor">0</p>
+        </div>
+        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+         <i data-lucide="bar-chart-3" style="width:24px;height:24px;color:#ea580c;"></i>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+      <!-- MANAJEMEN SOAL -->
+      <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+       <h2 class="text-lg sm:text-xl font-700 text-slate-800 mb-4 flex items-center gap-2"><i data-lucide="edit-3" style="width:20px;height:20px;color:#1e3a5f;"></i> Manajemen Soal</h2>
+       <form id="form-tambah-soal" class="space-y-3 mb-4 sm:mb-6">
+        <div>
+         <label class="text-xs font-600 text-slate-600">Stimulus</label>
+         <textarea id="inp-stimulus" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm h-14 sm:h-16" placeholder="Teks/deskripsi soal (opsional)"></textarea>
+        </div>
+        <div>
+         <label class="text-xs font-600 text-slate-600">Pertanyaan</label>
+         <textarea id="inp-pertanyaan" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm h-10 sm:h-12" placeholder="Masukkan pertanyaan soal"></textarea>
+        </div>
+        <div id="opsi-container" class="space-y-2">
+         <label class="text-xs font-600 text-slate-600">Opsi Jawaban</label>
+         <div class="space-y-2">
+          <input type="text" class="opsi-input w-full px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm" placeholder="Opsi A">
+          <input type="text" class="opsi-input w-full px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm" placeholder="Opsi B">
+          <input type="text" class="opsi-input w-full px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm" placeholder="Opsi C">
+          <input type="text" class="opsi-input w-full px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm" placeholder="Opsi D">
+         </div>
+        </div>
+        <div>
+         <label class="text-xs font-600 text-slate-600">Kunci Jawaban</label>
+         <select id="inp-kunci" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm">
+          <option value="">Pilih jawaban benar</option>
+          <option value="0">A</option>
+          <option value="1">B</option>
+          <option value="2">C</option>
+          <option value="3">D</option>
+         </select>
+        </div>
+        <button type="submit" class="w-full px-4 py-2 bg-blue-900 text-white rounded-lg hover:bg-blue-800 transition-smooth font-600 text-xs sm:text-sm"> + Tambah Soal ke Firebase </button>
+       </form>
+       <div id="daftar-soal" class="space-y-2 sm:space-y-3 max-h-96 overflow-y-auto text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- ANALISIS HASIL -->
+      <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+       <h2 class="text-lg sm:text-xl font-700 text-slate-800 mb-4 flex items-center gap-2"><i data-lucide="bar-chart-2" style="width:20px;height:20px;color:#16a34a;"></i> Analisis Hasil Ujian (Firebase)</h2>
+       <div class="space-y-3 mb-4">
+        <div>
+         <label class="text-xs font-600 text-slate-600">Filter Kelas</label>
+         <select id="filter-kelas" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm">
+          <option value="">Semua Kelas</option>
+          <option value="8A">8A</option>
+          <option value="8B">8B</option>
+          <option value="8C">8C</option>
+         </select>
+        </div>
+        <div>
+         <label class="text-xs font-600 text-slate-600">Urutkan Berdasarkan</label>
+         <select id="sort-hasil" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm">
+          <option value="nama">Nama</option>
+          <option value="skor-desc">Skor (Tertinggi)</option>
+          <option value="skor-asc">Skor (Terendah)</option>
+         </select>
+        </div>
+       </div>
+       <div id="hasil-siswa" class="space-y-2 max-h-96 overflow-y-auto text-xs sm:text-sm">
+        <p class="text-slate-500 text-center py-4">Memuat data dari Firebase...</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- ==================== SCRIPT NAVIGASI UI (INSTAN TANPA TUNGGU SERVER) ==================== -->
+  <script>
+    const defaultConfig = {
+      school_name: "SMPN 14 Banjarbaru",
+      exam_title: "Sumatif Akhir Semester - Informatika",
+      exam_duration: 90,
+      admin_password: "admin123"
+    };
+
+    let currentConfig = { ...defaultConfig };
+    let soalList = [];
+    let currentSoalIndex = 0;
+    let userAnswers = {};
+    let sessionData = {};
+    let timerInterval;
+    let timeLeft = 0;
+    let isCheatDetected = false;
+    let allHasilFirebase = [];
+    let googleFormLink = "https://forms.gle/wyYA4r3uVUg9ra7DA";
+
+    const soalDefault = [
+      { id: "def_1", stimulus: "", pertanyaan: "Setiap penulisan rumus atau fungsi di dalam sel Google Spreadsheet harus selalu diawali dengan tanda...", opsi: ["Tanda pagar (#)", "Tanda sama dengan (=)", "Tanda kutip dua (\")", "Tanda tanya (?)"], kunci: 1 },
+      { id: "def_2", stimulus: "", pertanyaan: "Novaldi ingin membuat sebuah laporan belanja tahunan di toko bangunan miliknya. Dia menggunakan Google Spreadsheets di laptopnya untuk membuat tabel khusus. Dia mendapati bahwa dalam 12 bulan terdapat data pembelian barang-barang yang harus dijumlahkan, dibuat rata-rata pembeliannya dan memberi keterangan yaitu banyak ataupun sedikit pembeliannya pada bulan-bulan tersebut. Fungsi/rumus apa saja yang perlu dimasukkan pada tabel sheets Novaldi?", opsi: ["SUMIF, IF, COUNT", "SUM, AVERAGE, IF", "SUMIF, AVERAGE, COUNT", "SUM, COUNT, IF"], kunci: 2 },
+      { id: "def_3", stimulus: "<img src=\"https://i.ibb.co.com/R4hBXvkw/Skenario-1.png\" alt=\"Skenario 1\" loading=\"lazy\" onerror=\"this.style.background='#e2e8f0'; this.alt='Gambar skenario tidak tersedia';\"><div class='mt-4 space-y-2'><p>Dalam suatu kasus terdapat dua skenario dalam sebuah laporan nilai tugas. Terdapat perbedaan yang signifikan pada kedua skenario tersebut.</p><p>Beberapa pernyataan berikut menunjukkan perbedaan dan pengaruhnya:</p><ol class='list-decimal pl-5 space-y-1'><li>Dedi mendapatkan nilai yang sama untuk kedua skenario</li><li>Adanya nilai yang rendah mempengaruhi nilai rata-rata kelas</li><li>Adanya nilai yang rendah tidak mempengaruhi nilai rata-rata karena adanya nilai-nilai tinggi</li><li>Apabila nilai yang terendah menjadi nilai yang lebih tinggi maka rata-rata akan lebih tinggi juga</li><li>Apabila nilai dari Dedi dihilangkan, maka rata-rata kelas akan lebih tinggi</li></ol></div>", pertanyaan: "Menurutmu, poin apa saja yang termasuk perbedaan dan pengaruhnya terhadap dua skenario tersebut?", opsi: ["1), 3) dan 4)", "1), 3) dan 5)", "2), 3) dan 4)", "2), 4) dan 5)"], kunci: 3 },
+      { id: "def_4", stimulus: "", pertanyaan: "Suatu fungsi memberikan dua nilai tertentu yang dapat dirumuskan, contohnya \"Sudah Baik\" atau \"Tingkatkan Lagi\". Fungsi/rumus yang digunakan untuk menguji tersebut dalam keadaan tertentu yang menghasilkan nilai TRUE atau FALSE pada Google Spreadsheets merupakan pengertian dari .....", opsi: ["Fungsi AVERAGE", "Fungsi MEDIAN", "Fungsi IF", "Fungsi OR"], kunci: 2 },
+      { id: "def_5", stimulus: "<img src=\"https://i.ibb.co.com/ycZcjH2n/Skenario-2.png\" alt=\"Skenario 2\" loading=\"lazy\" onerror=\"this.style.background='#e2e8f0'; this.alt='Gambar skenario tidak tersedia';\">", pertanyaan: "Berdasarkan tabel rumus mencari peringkat tertentu dari jumlah kunjungan terbesar menggunakan rumus ......", opsi: ["MAX", "MIN", "LARGE", "SMALL"], kunci: 0 },
+      { id: "def_6", stimulus: "<img src=\"https://i.ibb.co.com/LzSFZktL/Skenario-3.png\" alt=\"Skenario 3\" loading=\"lazy\" onerror=\"this.style.background='#e2e8f0'; this.alt='Gambar skenario tidak tersedia';\">", pertanyaan: "Perhatikan gambar tersebut! Jika ingin mendapatkan Total pada hari ke 17, maka rumus yang tepat adalah …. ", opsi: ["=SUM(C6:H6)", "=SUM(C7:H7)", "=SUM(C8:H8)", "=SUM(C9:H9)"], kunci: 2 },
+      { id: "def_7", stimulus: "<img src=\"https://i.ibb.co.com/LzSFZktL/Skenario-3.png\" alt=\"Skenario-3\" loading=\"lazy\">", pertanyaan: "Jika ingin mendapatkan masing-masing Total per hari 23 dan Rata-Rata per hari 31, maka rumus yang tepat berturut-turut adalah ….", opsi: ["=SUM(C7:H7) dan =AVERAGE(C7:H7)", "=SUM(C9:H9) dan =AVERAGE(C11:H11)", "=AVERAGE(C7:C11) dan =SUM(F7:F11)", "=AVERAGE(E7:E11) dan =SUM(F7:F11)"], kunci: 1 },
+      { id: "def_8", stimulus: "<img src=\"https://i.ibb.co.com/LzSFZktL/Skenario-3.png\" alt=\"Skenario-3\" loading=\"lazy\">", pertanyaan: "Jika ingin mendapatkan KETERANGAN OPTIMAL/BELUM OPTIMAL apabila Total per Hari lebih dari 100 maka rumus yang paling tepat pada hari ke-27 adalah ....", opsi: ["=IF(I10>100,\"OPTIMAL\",\"BELUM OPTIMAL\")", "=IF(I10<100,\"OPTIMAL\",\"BELUM OPTIMAL\")", "=IF(I10>100,\"BELUM OPTIMAL\",\"OPTIMAL\")", "=IF(I11>100,\"OPTIMAL\",\"BELUM OPTIMAL\")"], kunci: 0 },
+      { id: "def_9", stimulus: "<img src=\"https://i.ibb.co.com/JFRXVczs/Skenario-4.png\" alt=\"Skenario-4\" loading=\"lazy\">", pertanyaan: "Berdasarkan nilai gabungan Informatika tersebut, rumus untuk mendapatkan nilai terbesar adalah …..", opsi: ["=MIN(H4:H28)", "=MAX(G4:G28)", "=MIN(G4:G28)", "=MAX(H4:H28)"], kunci: 3 },
+      { id: "def_10", tipe: "kompleks", stimulus: "<img src=\"https://i.ibb.co.com/sv92DW3B/Skenario-5.png\" alt=\"Skenario-5\" loading=\"lazy\"><div class='mt-4 space-y-2'><p>Joko dan Dani mendapatkan nilai gabungan Informatika pada tabel tersebut. Menggunakan kerangka fungsi VLOOKUP pada Excel sebagai berikut:</p><ul class='list-disc pl-5 space-y-1'><li>Joko: =VLOOKUP(H6,$L$4:$N$8,3,TRUE)</li><li>Dani: =VLOOKUP(H8;$L$4:$N$8;3;TRUE)</li></ul></div>", pertanyaan: "Maka pilih pernyataan berikut yang tepat adalah ……", opsi: ["Joko dan Dani sama-sama memiliki predikat Sangat Baik", "Joko memiliki predikat Cukup", "Dani mendapatkan nilai lebih dari 63", "Dani memiliki predikat Remedial", "Joko dan Dani memiliki nilai kurang dari 70", "Nilai Dani lebih tinggi dibandingkan Joko"], kunci: [1, 3, 4] },
+      { id: "def_11", stimulus: "<img src=\"https://i.ibb.co.com/rfXjCSz0/Skenario-6.png\" alt=\"Skenario-6\" loading=\"lazy\"><div class='mt-4 space-y-2'><p>Berdasarkan tabel tersebut, kita dapat melihat nilai gabungan oleh Adit.</p><p>Menggunakan rumus kerangka IF sebagai berikut:</p><ul class='list-disc pl-5'><li><code>=IF(H11&gt;70,\"LULUS\",\"TIDAK LULUS\")</code></li></ul></div>", pertanyaan: "Maka pernyataan yang tepat adalah …..", opsi: ["Adit dinyatakan Lulus dengan nilai lebih dari 75", "Adit dinyatakan Tidak Lulus dengan nilai dibawah 70", "Adit dinyatakan Lulus dengan nilai dibawah 73", "Adit dinyatakan Tidak Lulus karena nilai lebih dari 70"], kunci: 2 },
+      { id: "def_12", tipe: "kompleks", stimulus: "<img src=\"https://i.ibb.co.com/79Z1LKF/Skenario-7.png\" alt=\"Skenario-7\" loading=\"lazy\">", pertanyaan: "Berdasarkan kedua tabel hasil nilai gabungan Bab 6 dan Bab 7 Informatika terdapat perbedaan data. Dibawah ini pernyataan yang tepat adalah ….", opsi: ["Rata-rata pada kedua Bab hanya selisih sebesar 0,02", "Terdapat dua orang yang mengalami peningkatan nilai dari Bab 6 ke Bab 7", "Nilai Morten meningkat dari Bab 6 menuju Bab 7", "Nilai Dewi meningkat Bab 6 menuju Bab 7", "Rata-rata Bab 7 tidak lebih bagus dibandingkan Bab 6"], kunci: [0, 3] },
+      { id: "def_13", stimulus: "<img src=\"https://i.ibb.co.com/fGG5h6XR/sheet-6.png\" alt=\"sheet-6\" loading=\"lazy\">", pertanyaan: "Indikator Hotspot kota Balangan, Banjarbaru, dan HSU jika menggunakan rumus VLOOKUP, maka indikatornya berturut-turut adalah ....", opsi: ["Waspada-Siaga-Terkendali", "Waspada-Awas-Terkendali", "Awas-Terkendali-Siaga", "Awas-Siaga-Waspada"], kunci: 2 },
+      { id: "def_14", tipe: "kompleks", stimulus: "<img src=\"https://i.ibb.co.com/gFFc8B8g/Skenario-8.png\" alt=\"Skenario-8\" loading=\"lazy\">", pertanyaan: "Pernyataan dibawah ini yang tepat adalah …..", opsi: ["Tanaman yang terbanyak kedua tumbuh adalah Sawi", "Di hari ke-27, Bayam merupakan tanaman paling banyak tumbuh dibandingkan yang lain.", "Seledri merupakan tanaman paling sedikit tumbuh hingga hari ke-31", "Di hari ke-17, Kangkung merupakan tanaman tersedikit tumbuh yang ketiga", "Tidak ada total per tanaman yang lebih dari 300 pada tabel tersebut."], kunci: [1, 2, 3] },
+      { id: "def_15", stimulus: "<img src=\"https://i.ibb.co.com/cKzvNpz7/Skenario-9.png\" alt=\"Skenario-9\" loading=\"lazy\">", pertanyaan: "Berdasarkan grafik pertumbuhan tanaman, maka pernyataan yang salah adalah …", opsi: ["Bayam merupakan tanaman paling banyak tumbuh", "Perbandingan jumlah Sawi dan Pakcoy hampir sama banyaknya", "Perbandingan Bayam dan Seledri sangat mencolok/jauh", "Seledri merupakan tanaman paling sedikit kedua setelah Selada"], kunci: 3 },
+      { id: "def_16", stimulus: "", pertanyaan: "Bilangan yang hanya terdiri dari dua digit yang berfungsi pada komputer dan perangkat digital yang direpresentasikan sebagai 1 dan 0 adalah …..", opsi: ["Heksadesimal", "Oktal", "Desimal", "Biner"], kunci: 3 },
+      { id: "def_17", stimulus: "", pertanyaan: "Valentino Rossi merupakan legenda MotoGP di dunia. Ia dianggap salah satu pembalap MotoGP terhebat sepanjang masa karena juara dunia sebanyak 9 kali. Nomor balap dari Valentino Rossi adalah 46 yang menjadi simbol ikoniknya. Berdasarkan konversi desimal ke biner, bilangan desimal pada nomor ikonik Rossi adalah 46 yang diubah ke bilangan biner yaitu ……", opsi: ["101110", "110110", "100111", "101001"], kunci: 0 },
+      { id: "def_18", stimulus: "", pertanyaan: "Sebuah lampu LED dikendalikan oleh rangkaian yang menghasilkan bilangan biner 10110. Apabila lampu hanya akan menyala jika nilainya lebih dari 20, maka keadaan lampu LED tersebut adalah ……", opsi: ["Ya karena 10110 = 20", "Tidak karena 10110 = 18", "Ya karena 10110 = 22", "Tidak karena 10110 = 16"], kunci: 2 },
+      { id: "def_19", stimulus: "", pertanyaan: "Sebuah sensor kelembapan tanah mengirim data 5 hingga 8 bit setiap 1 jam. Data terakhir yang dikirim adalah 1100110. Tanah akan dianggap Kering jika nilai desimalnya < 50 dan tanah akan dianggap Basah apabila nilai desimalnya ≥ 50. Kondisi tanah saat ini adalah …", opsi: ["49, kondisi basah", "49, kondisi kering", "102, kondisi basah", "102, kondisi kering"], kunci: 2 },
+      { id: "def_20", stimulus: "<div class='mt-4 space-y-2'><p>Dalam pertandingan e-sport menunjukkan nilai biner pada komputer:</p><ul class='list-disc pl-5 space-y-1'><li>Rizky = 1001</li><li>Deny = 1101</li><li>Naufal = 1100</li><li>Nizam = 1010</li></ul></div>", pertanyaan: "Bilangan biner tersebut harus diubah menjadi bilangan desimal agar memberikan skor aslinya. Juara 1 pertandingan e-sport diberikan kepada ….", opsi: ["Rizky", "Deny", "Naufal", "Nizam"], kunci: 1 },
+      { id: "def_21", stimulus: "<p>“Bilangan desimal merupakan bilangan yang terdiri dari 10 digit yaitu 1,2,3,4,5,6,7,8,9 dan A. Bilangan tersebut digunakan secara umum dalam kehidupan sehari-hari seperti perhitungan matematika, komputasi, uang, waktu hingga pengukuran”.</p>", pertanyaan: "Berdasarkan pernyataan tersebut, hal yang keliru adalah ......", opsi: ["Seharusnya bilangannya 16 digit", "Fungsi sebagai menghitung uang", "Nama bilangannya", "Digit bilangannya seharusnya 0 hingga 9"], kunci: 3 },
+      { id: "def_22", stimulus: "<img src=\"https://i.ibb.co.com/xK0xPv5V/hex-bin.jpg\" alt=\"Ilustrasi konversi heksadesimal ke biner\" loading=\"lazy\" onerror=\"this.style.background='#e2e8f0'; this.alt='Gambar konversi tidak tersedia';\">", pertanyaan: "Bilangan heksadesimal 7E4 apabila diubah menjadi bilangan biner adalah ......", opsi: ["011111100010", "011111100100", "011011100100", "011011100010"], kunci: 1 },
+      { id: "def_23", stimulus: "", pertanyaan: "Sebuah sensor suhu pada sistem rumah pintar (IoT) mengirimkan data status berformat biner 10110101 ke mikrokontroler. Agar lebih ringkas saat ditampilkan di layar pemantau, sistem mengubahnya ke format heksadesimal. Nilai heksadesimal yang tampil adalah ...", opsi: ["B5", "C5", "D5", "F5"], kunci: 0 },
+      { id: "def_24", stimulus: "<p>Laboratorium komputer SMPN 14 Banjarbaru dipasang sebuah sistem keamanan digital yang hanya bisa diakses menggunakan kode kunci dalam bentuk bilangan heksadesimal. Pengelola laboratorium memberitahu kunci dengan syarat sebagai berikut:</p><ul class='list-disc pl-5 space-y-1 mt-3'><li>Digit pertama tidak boleh lebih dari angka 8.</li><li>Digit kedua harus alfabet (A-F).</li><li>Digit ketiga lebih dari angka 4 tetapi tidak boleh lebih dari 8.</li><li>Digit keempat berupa konversi dari bilangan heksadesimal ke-14.</li></ul>", pertanyaan: "Apa kode kunci tersebut?", opsi: ["6A5C", "EF5D", "7C6E", "3B5D"], kunci: 3 },
+      { id: "def_25", stimulus: "<p>Pada laboratorium komputer terpasang 3 sensor suhu yang setiap 10 menit mengirimkan data dalam format bilangan heksadesimal. Berikut sensornya:</p><ul class='list-disc pl-5 space-y-1 mt-3'><li>Sensor 1: 7B</li><li>Sensor 2: 7F</li><li>Sensor 3: 7D</li></ul><p class='mt-3'>Semua sensor tersebut harus diubah menjadi desimal agar dapat terbaca.</p>", pertanyaan: "Pernyataan yang tepat mengenai sensor suhu tersebut adalah……", opsi: ["Sensor yang menunjukkan suhu paling tinggi adalah sensor 3.", "Sensor suhu 1 (7B) memberikan suhu yang lebih rendah dibandingkan sensor suhu 2 (7F).", "Sensor suhu 2 menunjukkan suhu yang paling rendah.", "Semua sensor suhu memberikan nilai yang sama."], kunci: 1 },
+      { id: "def_26", stimulus: "<p>Dua perangkat modul Wi-Fi ESP32 dalam proyek IoT sekolah memiliki alamat MAC sebagai berikut:</p><ul class='list-none pl-0 space-y-2 mt-3'><li>Perangkat X: 24:6F:28:A1:0B:<strong>1C</strong></li><li>Perangkat Y: 24:6F:28:A1:0B:<strong>2A</strong></li></ul><p class='mt-3'>Lihat pada heksadesimal yang bercetak tebal.</p>", pertanyaan: "Berdasarkan dua oktet (pasangan digit) terakhir pada alamat MAC tersebut, selisih nilai desimal antara Perangkat X dan Perangkat Y adalah ...", opsi: ["12", "14", "16", "18"], kunci: 1 },
+      { id: "def_27", stimulus: "<p>Terdapat sebuah pengalamatan memori tertentu pada komputer dengan:</p><ul class='list-disc pl-5 space-y-1 mt-3'><li>Offset: 4B58</li><li>Segment: A237</li></ul><p class='mt-3'>Alamat fisik memori yaitu 4B58 + A237.</p>", pertanyaan: "Alamat yang dituju adalah …..", opsi: ["C8AE", "AB6F", "ED8F", "9ED4"], kunci: 2 },
+      { id: "def_28", stimulus: "<p>Abdulloh ingin mengakses sebuah file foto yang ada di laptopnya. Ia mengingat alamat fisik foto yaitu 003F, tetapi tidak mengetahui alamat memorinya.</p>", pertanyaan: "Alamat memori yang dimaksud adalah ........", opsi: ["0011 + 001D", "0011 + 002E", "0023 + 000B", "0032 + 000C"], kunci: 1 },
+      { id: "def_29", stimulus: "<p>Berikut merupakan daftar teknologi di bidang komputasi dan digitalisasi:</p><ol class='list-decimal pl-5 space-y-1 mt-3'><li>Kode warna grafis komputer</li><li>Konversi data</li><li>Lampu merah</li><li>Running text di sekolah</li><li>Pengalamatan memori komputer</li><li>Penggunaan AC</li></ol>", pertanyaan: "Berdasarkan daftar teknologi tersebut, yang bukan merupakan penerapan dari bilangan heksadesimal ditunjukkan pada nomor ......", opsi: ["1), 2) dan 4)", "1), 2) dan 5)", "3), 4) dan 5)", "3), 4) dan 6)"], kunci: 1 },
+      { id: "def_30", stimulus: "", pertanyaan: "Bilangan heksadesimal F19 apabila diubah menjadi bilangan desimal adalah .....", opsi: ["3861", "3863", "3865", "3867"], kunci: 2 }
+    ];
+
+    // Muat soal default langsung agar tombol navigasi selalu siap
+    soalList = soalDefault.map(s => ({ ...s }));
+
+    function showPage(pageId) {
+      document.querySelectorAll("[id^='page-']").forEach(el => {
+        el.classList.add("hidden");
+        el.classList.remove("fade-in");
+      });
+      const page = document.getElementById(pageId);
+      if (page) {
+        page.classList.remove("hidden");
+        page.classList.add("fade-in");
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function generateSessionId() {
+      return "SESSION_" + Date.now() + "_" + Math.random().toString(36).substr(2, 9);
+    }
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      timeLeft = currentConfig.exam_duration * 60;
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer-text").textContent = formatTime(timeLeft);
+        if (timeLeft <= 300 && timeLeft > 290) {
+          document.getElementById("timer-display").classList.add("pulse-warning");
+        }
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+    }
+
+    function setupAntiCheat() {
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && sessionData.isExamStarted) {
+          isCheatDetected = true;
+          document.getElementById("anti-cheat-warning").classList.remove("hidden");
+          setTimeout(() => {
+            if (isCheatDetected && sessionData.isExamStarted) logoutDueToCheat();
+          }, 10000);
+        }
+      });
+
+      window.addEventListener("blur", () => {
+        if (!isCheatDetected && sessionData.isExamStarted) {
+          isCheatDetected = true;
+          document.getElementById("anti-cheat-warning").classList.remove("hidden");
+          setTimeout(() => {
+            if (isCheatDetected && sessionData.isExamStarted) logoutDueToCheat();
+          }, 10000);
+        }
+      });
+
+      document.getElementById("anti-cheat-warning").addEventListener("click", () => {
+        isCheatDetected = false;
+        document.getElementById("anti-cheat-warning").classList.add("hidden");
+        window.focus();
+      });
+    }
+
+    function logoutDueToCheat() {
+      stopTimer();
+      sessionData.isExamStarted = false;
+      alert("⛔ UJIAN DIBATALKAN! Anda terdeteksi keluar dari ujian. Sesi telah diputus. Silakan login kembali.");
+      showPage("page-login-siswa");
+      resetSessionData();
+    }
+
+    function resetSessionData() {
+      sessionData = {};
+      userAnswers = {};
+      currentSoalIndex = 0;
+      isCheatDetected = false;
+    }
+
+    function renderSoal() {
+      if (soalList.length === 0) return;
+      const soal = soalList[currentSoalIndex];
+      const totalSoal = soalList.length;
+      
+      document.getElementById("current-soal").textContent = currentSoalIndex + 1;
+      document.getElementById("total-soal").textContent = totalSoal;
+      document.getElementById("soal-info").textContent = `Soal ${currentSoalIndex + 1} dari ${totalSoal}`;
+      document.getElementById("progress-bar").style.width = (((currentSoalIndex + 1) / totalSoal) * 100) + "%";
+      document.getElementById("soal-stimulus").innerHTML = soal.stimulus || "";
+      document.getElementById("soal-pertanyaan").textContent = soal.pertanyaan;
+      
+      const isComplex = soal.tipe === "kompleks";
+      const isBenarSalah = soal.tipe === "benar-salah";
+      const selectedAnswers = Array.isArray(userAnswers[currentSoalIndex])
+        ? userAnswers[currentSoalIndex]
+        : (userAnswers[currentSoalIndex] === undefined ? [] : [userAnswers[currentSoalIndex]]);
+      const letters = ["A", "B", "C", "D", "E", "F", "G"];
+      
+      const opsiHtml = soal.opsi.map((opt, idx) => {
+        if (isBenarSalah) {
+          const selected = Array.isArray(userAnswers[currentSoalIndex]) ? userAnswers[currentSoalIndex][idx] : undefined;
+          return `<div class="w-full p-3 sm:p-4 border-2 border-slate-200 rounded-lg bg-slate-50">
+            <p class="text-slate-700 font-500 mb-3"><strong>${idx + 1}.</strong> ${opt}</p>
+            <div class="flex gap-2">
+              <button type="button" class="soal-option flex-1 px-3 py-2 rounded-lg border-2 ${selected === true ? "border-green-600 bg-green-100 text-green-800" : "border-slate-200 bg-white text-slate-600"}" data-index="${idx}" data-value="true">Benar</button>
+              <button type="button" class="soal-option flex-1 px-3 py-2 rounded-lg border-2 ${selected === false ? "border-red-600 bg-red-100 text-red-800" : "border-slate-200 bg-white text-slate-600"}" data-index="${idx}" data-value="false">Salah</button>
+            </div>
+          </div>`;
+        }
+        const isSelected = selectedAnswers.includes(idx);
+        return `<button type="button" class="soal-option w-full text-left flex items-start gap-3 p-4 border-2 rounded-lg transition-smooth ${isSelected ? "border-blue-900 bg-blue-50" : "border-slate-200 hover:border-blue-300"}" data-index="${idx}">
+          <div class="w-8 h-8 flex items-center justify-center rounded-lg font-700 text-sm flex-shrink-0 ${isSelected ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600"}">${isComplex ? (isSelected ? "✓" : "□") : letters[idx]}</div>
+          <span class="text-slate-700 font-500">${opt}</span>
+        </button>`;
+      }).join("");
+      
+      document.getElementById("soal-opsi").innerHTML = opsiHtml;
+      
+      document.querySelectorAll(".soal-option").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const idx = parseInt(btn.dataset.index);
+          if (soal.tipe === "benar-salah") {
+            const current = Array.isArray(userAnswers[currentSoalIndex]) ? [...userAnswers[currentSoalIndex]] : Array(soal.opsi.length).fill(undefined);
+            current[idx] = btn.dataset.value === "true";
+            userAnswers[currentSoalIndex] = current;
+          } else if (soal.tipe === "kompleks") {
+            const current = Array.isArray(userAnswers[currentSoalIndex]) ? [...userAnswers[currentSoalIndex]] : [];
+            const existingIndex = current.indexOf(idx);
+            if (existingIndex >= 0) current.splice(existingIndex, 1);
+            else current.push(idx);
+            userAnswers[currentSoalIndex] = current.sort((a, b) => a - b);
+          } else {
+            userAnswers[currentSoalIndex] = idx;
+          }
+          renderSoal();
+          updateNavigation();
+        });
+      });
+      
+      document.getElementById("btn-prev-soal").disabled = currentSoalIndex === 0;
+      document.getElementById("btn-next-soal").textContent = currentSoalIndex === totalSoal - 1 ? "Selesaikan Ujian ✓" : "Selanjutnya →";
+      updateNavigation();
+    }
+
+    function updateNavigation() {
+      const navHtml = soalList.map((_, idx) => {
+        const isAnswered = userAnswers[idx] !== undefined && (!Array.isArray(userAnswers[idx]) || userAnswers[idx].length > 0);
+        const isCurrent = idx === currentSoalIndex;
+        return `
+          <button type="button" class="nav-soal-btn w-8 h-8 rounded-lg font-600 text-xs transition-smooth flex items-center justify-center ${
+            isCurrent ? "bg-blue-900 text-white" : isAnswered ? "bg-green-500 text-white" : "bg-red-300 text-white"
+          }" data-index="${idx}" title="${isAnswered ? "Sudah dijawab" : "Belum dijawab"}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join("");
+      
+      const navSoalContainer = document.getElementById("nav-soal");
+      navSoalContainer.innerHTML = navHtml;
+      navSoalContainer.style.gap = "12px";
+      
+      document.querySelectorAll(".nav-soal-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          currentSoalIndex = parseInt(btn.dataset.index);
+          renderSoal();
+        });
+      });
+    }
+
+    async function finishExam() {
+      stopTimer();
+      sessionData.isExamStarted = false;
+      const totalSoal = soalList.length;
+      let totalNilaiSoal = 0;
+      let totalCorrect = 0;
+      
+      Object.keys(userAnswers).forEach(idx => {
+        const soal = soalList[idx];
+        const jawaban = userAnswers[idx];
+        if (!soal) return;
+        
+        if (soal.tipe === "benar-salah") {
+          const jawabanLengkap = Array.isArray(jawaban) && jawaban.length === soal.kunci.length && jawaban.every(v => typeof v === "boolean");
+          const jumlahBenar = jawabanLengkap ? jawaban.filter((v, i) => v === soal.kunci[i]).length : 0;
+          totalNilaiSoal += jumlahBenar / soal.kunci.length;
+          if (jawabanLengkap && jumlahBenar === soal.kunci.length) totalCorrect++;
+        } else if (soal.tipe === "kompleks") {
+          const dipilih = Array.isArray(jawaban) ? [...new Set(jawaban)] : [];
+          const kunci = [...soal.kunci];
+          if (dipilih.length === soal.opsi.length) return;
+          const jumlahBenar = dipilih.filter(index => kunci.includes(index)).length;
+          totalNilaiSoal += Math.min(jumlahBenar, kunci.length) / kunci.length;
+          if (jumlahBenar === kunci.length && dipilih.length === kunci.length) totalCorrect++;
+        } else if (jawaban === soal.kunci) {
+          totalNilaiSoal += 1;
+          totalCorrect++;
+        }
+      });
+      
+      const nilai = totalSoal > 0 ? Math.round((totalNilaiSoal / totalSoal) * 100) : 0;
+      const totalSalah = totalSoal - totalCorrect;
+      
+      sessionData.totalCorrect = totalCorrect;
+      sessionData.totalSalah = totalSalah;
+      sessionData.nilai = nilai;
+      
+      document.getElementById("hasil-nama").textContent = sessionData.nama;
+      document.getElementById("hasil-nomor").textContent = sessionData.nomor;
+      document.getElementById("hasil-kelas").textContent = sessionData.kelas;
+      document.getElementById("hasil-mapel").textContent = sessionData.mapel;
+      
+      const formLink = document.getElementById("btn-open-form");
+      if (formLink) formLink.href = googleFormLink;
+      
+      showPage("page-hasil");
+      
+      // Panggil fungsi simpan ke Firebase jika tersedia
+      if (window.simpanHasilFirebase) {
+        await window.simpanHasilFirebase(sessionData);
+      }
+    }
+
+    // ==================== EVENT LISTENERS SISWA ====================
+    document.getElementById("form-login-siswa").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("inp-nama").value.trim();
+      const nomor = document.getElementById("inp-nomor-siswa").value.trim();
+      const kelas = document.getElementById("inp-kelas").value;
+      const mapel = document.getElementById("inp-mapel").value;
+      
+      if (!nama || !nomor || !kelas || !mapel) {
+        alert("Semua field harus diisi!");
+        return;
+      }
+      
+      sessionData = { nama, nomor, kelas, mapel, sessionId: generateSessionId(), isExamStarted: false };
+      userAnswers = {};
+      currentSoalIndex = 0;
+      showPage("page-pre-exam");
+    });
+
+    document.getElementById("btn-cancel-pre-exam").addEventListener("click", () => {
+      resetSessionData();
+      showPage("page-login-siswa");
+    });
+
+    document.getElementById("btn-start-exam").addEventListener("click", (e) => {
+      e.preventDefault();
+      const honorPledgeInput = document.getElementById("inp-honor-pledge");
+      const honorPledge = honorPledgeInput.value.trim().toLowerCase();
+      const btn = document.getElementById("btn-start-exam");
+      
+      if (honorPledge !== "saya mengerjakan dengan jujur") {
+        honorPledgeInput.classList.add("border-red-500", "focus:ring-red-500");
+        let errorMsg = honorPledgeInput.parentElement.querySelector('.pledge-error');
+        if (!errorMsg) {
+          errorMsg = document.createElement('p');
+          errorMsg.className = 'pledge-error text-xs text-red-600 mt-1 font-500';
+          honorPledgeInput.parentElement.appendChild(errorMsg);
+        }
+        errorMsg.textContent = "⚠️ Ketik: 'Saya mengerjakan dengan jujur' untuk melanjutkan";
+        return;
+      }
+      
+      const errorMsg = honorPledgeInput.parentElement.querySelector('.pledge-error');
+      if (errorMsg) errorMsg.remove();
+      honorPledgeInput.classList.remove("border-red-500", "focus:ring-red-500");
+      
+      btn.disabled = true;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = 'Memulai Ujian...';
+      
+      setTimeout(() => {
+        sessionData.isExamStarted = true;
+        setupAntiCheat();
+        showPage("page-exam");
+        
+        document.getElementById("info-nama").textContent = sessionData.nama;
+        document.getElementById("info-nomor").textContent = sessionData.nomor;
+        document.getElementById("info-kelas").textContent = sessionData.kelas;
+        document.getElementById("info-mapel").textContent = sessionData.mapel;
+        
+        renderSoal();
+        startTimer();
+        
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }, 600);
+    });
+    
+    document.getElementById("inp-honor-pledge").addEventListener("input", (e) => {
+      const errorMsg = e.target.parentElement.querySelector('.pledge-error');
+      if (errorMsg && e.target.value.trim().toLowerCase() === "saya mengerjakan dengan jujur") {
+        errorMsg.remove();
+        e.target.classList.remove("border-red-500", "focus:ring-red-500");
+        e.target.classList.add("border-green-500");
+      }
+    });
+
+    document.getElementById("btn-next-soal").addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (currentSoalIndex < soalList.length - 1) {
+        currentSoalIndex++;
+        renderSoal();
+      } else {
+        const totalSoal = soalList.length;
+        const dijawab = Object.keys(userAnswers).length;
+        const belumDijawab = totalSoal - dijawab;
+        if (belumDijawab > 0) {
+          if (!confirm(`⚠️ PERHATIAN!\n\nAnda masih memiliki ${belumDijawab} soal yang BELUM dijawab dari ${totalSoal} total soal.\n\nApakah Anda yakin ingin menyelesaikan ujian?`)) {
+            return;
+          }
+        }
+        await finishExam();
+      }
+    });
+
+    document.getElementById("btn-prev-soal").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (currentSoalIndex > 0) {
+        currentSoalIndex--;
+        renderSoal();
+      }
+    });
+
+    async function handleAkhiriManual() {
+      const totalSoal = soalList.length;
+      const dijawab = Object.keys(userAnswers).length;
+      const belumDijawab = totalSoal - dijawab;
+      const pesan = belumDijawab > 0
+        ? `⚠️ Anda masih memiliki ${belumDijawab} soal yang BELUM dijawab. Yakin ingin mengakhiri ujian?`
+        : "Apakah Anda yakin ingin menyelesaikan ujian sekarang?";
+      if (confirm(pesan)) {
+        await finishExam();
+      }
+    }
+
+    document.getElementById("btn-akhiri-ujian").addEventListener("click", handleAkhiriManual);
+    document.getElementById("btn-akhiri-ujian-mobile").addEventListener("click", handleAkhiriManual);
+
+    document.getElementById("btn-logout").addEventListener("click", () => {
+      stopTimer();
+      resetSessionData();
+      document.getElementById("inp-honor-pledge").value = "";
+      document.getElementById("inp-nama").value = "";
+      document.getElementById("inp-nomor-siswa").value = "";
+      document.getElementById("inp-kelas").value = "";
+      document.getElementById("inp-mapel").value = "";
+      showPage("page-login-siswa");
+    });
+
+    // ==================== EVENT LISTENERS ADMIN ====================
+    document.getElementById("btn-admin-login").addEventListener("click", () => {
+      showPage("page-login-admin");
+    });
+
+    document.getElementById("btn-toggle-password").addEventListener("click", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("inp-admin-password");
+      input.type = input.type === "password" ? "text" : "password";
+    });
+
+    document.getElementById("form-login-admin").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const password = document.getElementById("inp-admin-password").value;
+      if (password !== currentConfig.admin_password) {
+        alert("❌ Password admin salah!");
+        return;
+      }
+      showPage("page-admin-dashboard");
+      renderDaftarSoal();
+      updateAdminStats();
+      if (window.muatHasilFirebase) await window.muatHasilFirebase();
+    });
+
+    document.getElementById("btn-refresh-admin").addEventListener("click", async () => {
+      if (window.muatSoalFirebase) await window.muatSoalFirebase();
+      if (window.muatHasilFirebase) await window.muatHasilFirebase();
+    });
+
+    document.getElementById("btn-kembali-login").addEventListener("click", () => {
+      document.getElementById("inp-admin-password").value = "";
+      showPage("page-login-siswa");
+    });
+
+    document.getElementById("btn-logout-admin").addEventListener("click", () => {
+      document.getElementById("inp-admin-password").value = "";
+      showPage("page-login-siswa");
+    });
+
+    function renderDaftarSoal() {
+      const html = soalList.map((soal, idx) => `
+        <div class="bg-slate-50 rounded-lg p-4 flex justify-between items-start gap-4 border border-slate-200">
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-700 text-slate-500 mb-1">SOAL ${idx + 1} ${soal.isFirebase ? '<span class="text-green-600">(Firebase)</span>' : '<span class="text-slate-400">(Bawaan)</span>'}</p>
+            <p class="text-sm font-600 text-slate-800 line-clamp-2">${soal.pertanyaan}</p>
+            <p class="text-xs text-slate-500 mt-2">Kunci: <strong>${Array.isArray(soal.kunci) ? soal.kunci.map(k => ["A","B","C","D","E","F"][k]).join(", ") : ["A", "B", "C", "D"][soal.kunci]}</strong></p>
+          </div>
+          <button class="btn-hapus-soal px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded text-xs font-600 flex-shrink-0" data-index="${idx}">
+            Hapus
+          </button>
+        </div>
+      `).join("");
+      
+      document.getElementById("daftar-soal").innerHTML = html || '<p class="text-sm text-slate-500 text-center py-6">Belum ada soal ditambahkan</p>';
+      
+      document.querySelectorAll(".btn-hapus-soal").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = parseInt(btn.dataset.index);
+          const targetSoal = soalList[idx];
+          if (confirm("Hapus soal ini?")) {
+            if (targetSoal && targetSoal.isFirebase && targetSoal.id && window.hapusSoalFirebase) {
+              await window.hapusSoalFirebase(targetSoal.id);
+            }
+            soalList.splice(idx, 1);
+            renderDaftarSoal();
+            document.getElementById("admin-total-soal").textContent = soalList.length;
+          }
+        });
+      });
+    }
+
+    document.getElementById("form-tambah-soal").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const stimulus = document.getElementById("inp-stimulus").value.trim();
+      const pertanyaan = document.getElementById("inp-pertanyaan").value.trim();
+      const opsi = Array.from(document.querySelectorAll(".opsi-input")).map(inp => inp.value.trim());
+      const kunciVal = document.getElementById("inp-kunci").value;
+      
+      if (!pertanyaan || !opsi.every(o => o) || kunciVal === "") {
+        alert("Pertanyaan dan semua opsi harus diisi!");
+        return;
+      }
+
+      const kunci = parseInt(kunciVal);
+      const btnSubmit = e.target.querySelector('button[type="submit"]');
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Menyimpan ke Firebase...";
+
+      if (window.tambahSoalFirebase) {
+        await window.tambahSoalFirebase({ stimulus, pertanyaan, opsi, kunci });
+      }
+      document.getElementById("form-tambah-soal").reset();
+      renderDaftarSoal();
+      document.getElementById("admin-total-soal").textContent = soalList.length;
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = "+ Tambah Soal ke Firebase";
+    });
+
+    function updateAdminStats() {
+      const totalSoal = soalList.length;
+      const totalSiswaSelesai = allHasilFirebase.length;
+      const rataSkor = totalSiswaSelesai > 0 
+        ? Math.round(allHasilFirebase.reduce((sum, data) => sum + Number(data.skor || 0), 0) / totalSiswaSelesai)
+        : 0;
+      
+      document.getElementById("admin-total-soal").textContent = totalSoal;
+      document.getElementById("admin-siswa-selesai").textContent = totalSiswaSelesai;
+      document.getElementById("admin-rata-skor").textContent = rataSkor;
+      renderHasilSiswa();
+    }
+
+    function renderHasilSiswa() {
+      const filterKelas = document.getElementById("filter-kelas").value;
+      const sortBy = document.getElementById("sort-hasil").value;
+      let filtered = [...allHasilFirebase];
+      
+      if (filterKelas) filtered = filtered.filter(data => data.kelas === filterKelas);
+      if (sortBy === "nama") filtered.sort((a, b) => a.nama_peserta.localeCompare(b.nama_peserta));
+      else if (sortBy === "skor-desc") filtered.sort((a, b) => b.skor - a.skor);
+      else if (sortBy === "skor-asc") filtered.sort((a, b) => a.skor - b.skor);
+      
+      if (filtered.length === 0) {
+        document.getElementById("hasil-siswa").innerHTML = '<p class="text-slate-500 text-sm text-center py-6">Belum ada data nilai siswa di Firebase</p>';
+        return;
+      }
+      
+      const html = filtered.map((data, idx) => `
+        <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
+          <div class="flex justify-between items-start gap-2">
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-700 text-slate-500">Peserta ${idx + 1}</p>
+              <p class="text-sm font-600 text-slate-800 line-clamp-1">${data.nama_peserta} (${data.nomor_siswa})</p>
+              <p class="text-xs text-slate-600 mt-1">Kelas ${data.kelas} • Skor Akhir: <strong class="text-blue-900 text-sm">${data.skor}</strong></p>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <p class="text-xs text-slate-500">Benar / Salah</p>
+              <p class="text-sm font-700 text-green-600">${data.benar} / ${data.salah}</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 mt-2">📅 ${data.waktu_selesai.toLocaleString('id-ID')}</p>
+        </div>
+      `).join("");
+      
+      document.getElementById("hasil-siswa").innerHTML = html;
+    }
+
+    document.getElementById("filter-kelas").addEventListener("change", renderHasilSiswa);
+    document.getElementById("sort-hasil").addEventListener("change", renderHasilSiswa);
+    if (window.lucide) lucide.createIcons();
+  </script>
+
+  <!-- ==================== SCRIPT MODULE FIREBASE (SDK 11.6.1 STABIL) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDHgxG_j7uMVNpQu0GrclruEJCcJBGyGvQ",
+      authDomain: "cbt-informatika-26-27.firebaseapp.com",
+      projectId: "cbt-informatika-26-27",
+      storageBucket: "cbt-informatika-26-27.firebasestorage.app",
+      messagingSenderId: "805483269857",
+      appId: "1:805483269857:web:ce0df6142f71df852571a0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.muatSoalFirebase = async function() {
+      try {
+        const querySnapshot = await getDocs(collection(db, "bank_soal"));
+        const soalFirebase = [];
+        querySnapshot.forEach((docSnap) => {
+          soalFirebase.push({ id: docSnap.id, isFirebase: true, ...docSnap.data() });
+        });
+        if (soalFirebase.length > 0) {
+          soalList = soalFirebase;
+        }
+        renderDaftarSoal();
+        document.getElementById("admin-total-soal").textContent = soalList.length;
+        console.log("Koneksi Firebase sukses! Total soal:", soalList.length);
+      } catch (error) {
+        console.warn("Menggunakan soal default lokal:", error.message);
+      }
+    };
+
+    window.simpanHasilFirebase = async function(dataSiswa) {
+      const statusEl = document.getElementById("hasil-status");
+      if (statusEl) {
+        statusEl.className = "text-xs sm:text-sm text-blue-600 mb-6 font-600";
+        statusEl.textContent = "⏳ Menyimpan hasil ujian ke Firebase...";
+      }
+      try {
+        await addDoc(collection(db, "hasil_ujian"), {
+          nama_peserta: dataSiswa.nama,
+          nomor_siswa: dataSiswa.nomor,
+          kelas: dataSiswa.kelas,
+          mapel: dataSiswa.mapel,
+          benar: dataSiswa.totalCorrect,
+          salah: dataSiswa.totalSalah,
+          skor: dataSiswa.nilai,
+          waktu_selesai: serverTimestamp()
+        });
+        if (statusEl) {
+          statusEl.className = "text-xs sm:text-sm text-green-600 mb-6 font-600";
+          statusEl.textContent = "✅ Hasil ujian berhasil tersimpan di Firebase!";
+        }
+      } catch (error) {
+        console.error("Gagal menyimpan hasil:", error);
+        if (statusEl) {
+          statusEl.className = "text-xs sm:text-sm text-red-600 mb-6 font-600";
+          statusEl.textContent = "⚠️ Gagal menyimpan ke server: " + error.message;
+        }
+      }
+    };
+
+    window.muatHasilFirebase = async function() {
+      const container = document.getElementById("hasil-siswa");
+      container.innerHTML = '<p class="text-slate-500 text-sm text-center py-6">⏳ Mengambil data terbaru dari Firebase...</p>';
+      try {
+        const querySnapshot = await getDocs(collection(db, "hasil_ujian"));
+        allHasilFirebase = [];
+        querySnapshot.forEach((docSnap) => {
+          const d = docSnap.data();
+          allHasilFirebase.push({
+            id: docSnap.id,
+            nama_peserta: d.nama_peserta || "-",
+            nomor_siswa: d.nomor_siswa || "-",
+            kelas: d.kelas || "-",
+            mapel: d.mapel || "Informatika",
+            benar: d.benar ?? 0,
+            salah: d.salah ?? 0,
+            skor: d.skor ?? 0,
+            waktu_selesai: d.waktu_selesai ? d.waktu_selesai.toDate() : new Date()
+          });
+        });
+        updateAdminStats();
+      } catch (error) {
+        container.innerHTML = '<p class="text-red-500 text-sm text-center py-6">Gagal memuat data dari Firebase.</p>';
+      }
+    };
+
+    window.tambahSoalFirebase = async function(dataSoal) {
+      try {
+        const docRef = await addDoc(collection(db, "bank_soal"), dataSoal);
+        soalList.push({ id: docRef.id, isFirebase: true, ...dataSoal });
+        alert("✅ Soal berhasil disimpan ke Firebase!");
+      } catch (err) {
+        alert("Gagal menyimpan ke Firebase: " + err.message);
+      }
+    };
+
+    window.hapusSoalFirebase = async function(docId) {
+      try {
+        await deleteDoc(doc(db, "bank_soal", docId));
+      } catch (err) {
+        console.error("Gagal menghapus dari Firebase:", err);
+      }
+    };
+
+    // Sinkronkan soal dari Firebase di latar belakang
+    window.muatSoalFirebase();
+  </script>
+ </body>
+</html>
